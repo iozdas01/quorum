@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "transcript-chunk.schema.json",
+  "title": "TranscriptChunk",
+  "type": "object",
+  "required": ["id", "session_id", "start_ms", "end_ms", "text", "source", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable identifier for this chunk"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "start_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Start of the window in milliseconds from session start"
+    },
+    "end_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "End of the window in milliseconds from session start"
+    },
+    "speakers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Speaker labels if available; empty for Whisper single-stream"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "enum": ["whisper", "mock", "browser"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts dev",
+    "start": "tsx src/index.ts dev",
+    "demo": "tsx src/index.ts demo",
+    "feed": "tsx src/index.ts feed",
+    "synthesize": "tsx src/index.ts synthesize",
+    "closing-brief": "tsx src/index.ts closing-brief",
+    "cross-synthesize": "tsx src/index.ts cross-synthesize",
+    "check": "tsx src/index.ts check",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fastify/cors": "^8.5.0",
+    "@fastify/static": "^7.0.4",
+    "@fastify/websocket": "^10.0.1",
+    "ajv": "^8.17.0",
+    "ajv-formats": "^3.0.1",
+    "dotenv": "^16.4.5",
+    "fastify": "^4.28.0",
+    "openai": "^4.67.0",
+    "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}

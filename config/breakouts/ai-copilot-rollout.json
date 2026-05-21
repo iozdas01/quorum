@@ -1,0 +1,10 @@
+{
+  "id": "ai-copilot-rollout",
+  "topic": "AI Co-Pilot Rollout for Customer-Facing Teams",
+  "objective": "Sketch a credible 90-day starting plan for rolling an AI co-pilot to one or more customer-facing teams — sales, customer success, or support — without overpromising what we don't yet know.",
+  "outcome": "Each room lands 2–3 concrete proposals: which team and use case to lead with, the levers required, and what we are willing to call success — or call off — at the 90-day mark.",
+  "discussion_questions": [
+    "Choosing the Wedge: Which customer-facing team and which use case do we lead with, and why does that pairing earn it over the alternatives? What does a credible 90-day first slice look like — what ships, who uses it, on what data; what does the team owning it look like by week 12; and how does this set up the next two rollouts.",
+    "Making It Stick: What does the rollout actually need around it to be more than another tool that quietly dies — enablement, governance, change management; how do we make adoption real rather than assumed; what are we willing to measure honestly in 90 days; and what would make us pull the plug rather than push through."
+  ]
+}

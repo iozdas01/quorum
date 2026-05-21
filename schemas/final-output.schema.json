@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "final-output.schema.json",
+  "title": "FinalOutput",
+  "description": "End-of-session artefact for one room. Mirrors the four-category state model: discussion_points (with optional opposing_positions when a point has two opposed sides), ideas (the 3 decided answers — capped), open_questions, action_items. Plus a concise summary.",
+  "type": "object",
+  "required": [
+    "session_id",
+    "breakout_id",
+    "started_at",
+    "ended_at",
+    "summary",
+    "key_discussion_points",
+    "ideas",
+    "open_questions",
+    "action_items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "session_id": { "type": "string" },
+    "breakout_id": { "type": "string" },
+    "started_at": { "type": "string", "format": "date-time" },
+    "ended_at": { "type": "string", "format": "date-time" },
+    "summary": {
+      "type": "string",
+      "description": "Concise synthesis of what happened — what was agreed, what was not, what must come next"
+    },
+    "key_discussion_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "description"],
+        "additionalProperties": true,
+        "properties": {
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "opposing_positions": {
+            "type": "object",
+            "required": ["a_label", "b_label"],
+            "additionalProperties": false,
+            "properties": {
+              "a_label": { "type": "string" },
+              "b_label": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "ideas": {
+      "type": "array",
+      "description": "The 3 ideas the room decided to commit to. Hard cap at 3. Honest empty (0–2) is allowed if the room never converged. Never manufacture to fill 3 against the breakout's deliverable framing.",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["statement", "basis"],
+        "additionalProperties": true,
+        "properties": {
+          "statement": { "type": "string" },
+          "basis": { "type": "string" }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question"],
+        "additionalProperties": true,
+        "properties": {
+          "question": { "type": "string" }
+        }
+      }
+    },
+    "action_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "status"],
+        "additionalProperties": true,
+        "properties": {
+          "owner": {
+            "type": "null",
+            "description": "Always null. The pipeline has no speaker diarization; ownership cannot be reliably attributed to an individual. The action item captures the commitment, not the committer."
+          },
+          "description": { "type": "string" },
+          "due": { "type": ["string", "null"] },
+          "status": { "type": "string", "enum": ["proposed", "accepted", "in_progress", "done"] }
+        }
+      }
+    }
+  }
+}

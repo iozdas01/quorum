@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "closing-utterance.schema.json",
+  "title": "ClosingUtterance",
+  "description": "One line in closing_dialogue.jsonl. Each utterance is either an agent turn or a room turn captured during the live closing.",
+  "type": "object",
+  "required": ["kind", "turn_id", "text", "timestamp"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": { "type": "string", "enum": ["agent", "room"] },
+    "turn_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "OpenAI Realtime item_id. Identifies the source turn in the live conversation; the server appends every POST without dedup."
+    },
+    "text": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" }
+  }
+}

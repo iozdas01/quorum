@@ -1,0 +1,19 @@
+{
+  "session_id": "test-room-b",
+  "breakout_id": "ai-copilot-rollout",
+  "started_at": "2026-04-29T10:00:00.000Z",
+  "ended_at": "2026-04-29T10:30:00.000Z",
+  "summary": "Room B focused on day-to-day adoption and on training velocity, and put forward an idea to consolidate the consultant tool stack.",
+  "key_discussion_points": [
+    { "label": "Adoption vs. completion certificates", "description": "Room B distinguished between certificate counts and observed behaviour change." },
+    { "label": "Pace of platform consolidation", "description": "Three internal AI platforms compete for the same use cases; consolidation has been deferred to date." },
+    { "label": "Speed of training rollout vs. tool stability", "description": "Room B held that retraining every quarter erodes confidence faster than it builds capability.", "opposing_positions": { "a_label": "Speed of training rollout", "b_label": "Stability of underlying tools" } }
+  ],
+  "ideas": [
+    { "statement": "Consolidate the three internal AI platforms into one by Q3.", "basis": "Olivia named the duplication explicitly; sponsor accepted a single platform owner." }
+  ],
+  "open_questions": [
+    { "question": "Who owns the change-management story for the consolidation?" }
+  ],
+  "action_items": []
+}

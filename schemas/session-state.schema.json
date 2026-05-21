@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "session-state.schema.json",
+  "title": "SessionState",
+  "description": "The single source of truth for what the room has produced. Mutated only by validated state patches via applyPatch (pure, deterministic). Holds four content categories: discussion_points, ideas, open_questions, action_items. Ideas are capped at 3 — the room's decided answer to the breakout's deliverable. No agenda machinery — the breakout config's discussion_questions are guidelines, not segments.",
+  "type": "object",
+  "required": [
+    "session_id",
+    "breakout_id",
+    "started_at",
+    "status",
+    "discussion_points",
+    "ideas",
+    "open_questions",
+    "action_items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "session_id": { "type": "string" },
+    "breakout_id": { "type": "string" },
+    "started_at": { "type": "string", "format": "date-time" },
+    "status": {
+      "type": "string",
+      "enum": ["active", "paused", "ended"]
+    },
+    "discussion_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "description", "confidence", "status", "origin_chunk_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "confidence": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
+          "opposing_positions": {
+            "type": "object",
+            "description": "Set when this point has two clearly opposed positions on the same point. Omitted otherwise.",
+            "required": ["a_label", "b_label"],
+            "additionalProperties": false,
+            "properties": {
+              "a_label": { "type": "string" },
+              "b_label": { "type": "string" }
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "resolved"]
+          },
+          "origin_chunk_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "ideas": {
+      "type": "array",
+      "description": "The 3 decided ideas the room has explicitly committed to present. Hard cap at 3 — matches the breakout config's deliverable. Honest empty (0–2) is allowed if the room never converged. Never manufacture to fill 3.",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "basis", "origin_chunk_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "statement": { "type": "string" },
+          "basis": { "type": "string" },
+          "origin_chunk_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "question", "status", "origin_chunk_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "question": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["open", "resolved"]
+          },
+          "origin_chunk_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "action_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "owner": {
+            "type": "null",
+            "description": "Always null. The pipeline has no speaker diarization; ownership cannot be reliably attributed to an individual. The action item captures the commitment, not the committer."
+          },
+          "description": { "type": "string" },
+          "due": { "type": ["string", "null"] },
+          "status": {
+            "type": "string",
+            "enum": ["proposed", "accepted", "in_progress", "done"]
+          }
+        }
+      }
+    },
+    "ended_at": {
+      "type": ["string", "null"]
+    },
+    "demo_scenario_id": {
+      "type": ["string", "null"],
+      "description": "If this session is playing a demo scenario, the registry id (set at creation, never mutated). Null for live sessions. Agents resolve transcripts/fixtures through the registry, not from this string directly."
+    }
+  }
+}

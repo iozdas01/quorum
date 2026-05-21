@@ -1,0 +1,22 @@
+{
+  "session_id": "test-room-a",
+  "breakout_id": "ai-copilot-rollout",
+  "started_at": "2026-04-29T10:00:00.000Z",
+  "ended_at": "2026-04-29T10:30:00.000Z",
+  "summary": "Room A focused on adoption versus completion metrics and put forward an idea to instrument behavioural telemetry by Q2.",
+  "key_discussion_points": [
+    { "label": "Completion vs. day-to-day adoption", "description": "Training completion rates are high but actual day-to-day usage is unmeasured." },
+    { "label": "Productivity floor vs. ceiling", "description": "Disagreement on whether AI uplift is a 10% floor or a 40% ceiling.", "opposing_positions": { "a_label": "10% floor", "b_label": "40% ceiling" } },
+    { "label": "Measured productivity vs. self-reported adoption", "description": "Room A held that completion certificates do not equal behaviour change.", "opposing_positions": { "a_label": "Measured productivity", "b_label": "Self-reported adoption" } }
+  ],
+  "ideas": [
+    { "statement": "Instrument behavioural telemetry across consultant tooling by end of Q2.", "basis": "Adoption gap surfaced repeatedly; sponsor agreed to fund the telemetry work." }
+  ],
+  "open_questions": [
+    { "question": "What does 'AI-native consultant' look like in twelve months?" },
+    { "question": "Whether to mandate a minimum daily AI tool usage threshold." }
+  ],
+  "action_items": [
+    { "owner": null, "description": "Brief the telemetry team by 2026-05-15", "due": "2026-05-15", "status": "accepted" }
+  ]
+}

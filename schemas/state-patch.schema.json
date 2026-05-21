@@ -1,0 +1,178 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "state-patch.schema.json",
+  "title": "StatePatch",
+  "description": "Patch emitted by the context processor for one chunk window. Validated, then applied to session_state.json by applyPatch (pure, deterministic). Empty patches (only timestamp + source_chunk_id) are valid and the correct response when the chunk contains no new signal.",
+  "type": "object",
+  "required": ["timestamp", "source_chunk_id"],
+  "additionalProperties": false,
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_chunk_id": {
+      "type": "string"
+    },
+    "add_discussion_points": {
+      "type": "array",
+      "description": "New discussion points the chunk surfaced. A discussion point is anything the room is talking about — themes, observations, things they keep returning to. When the point has two opposing positions, set opposing_positions.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "description", "confidence", "status", "origin_chunk_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "confidence": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+            "description": "low = single speaker, no corroboration. medium = recurring or confirmed by a second speaker or tied to a stated idea. high = explicitly endorsed by multiple speakers."
+          },
+          "opposing_positions": {
+            "type": "object",
+            "description": "Set when the discussion point has two clearly opposed positions on the same point. Omit otherwise.",
+            "required": ["a_label", "b_label"],
+            "additionalProperties": false,
+            "properties": {
+              "a_label": { "type": "string" },
+              "b_label": { "type": "string" }
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "resolved"],
+            "description": "active = still being discussed or referenced. resolved = the room has explicitly closed it (agreed, or moved on permanently)."
+          },
+          "origin_chunk_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "update_discussion_points": {
+      "type": "array",
+      "description": "Partial updates referencing existing discussion-point IDs. Carry only changed fields.",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+          "opposing_positions": {
+            "type": "object",
+            "required": ["a_label", "b_label"],
+            "additionalProperties": false,
+            "properties": {
+              "a_label": { "type": "string" },
+              "b_label": { "type": "string" }
+            }
+          },
+          "status": { "type": "string", "enum": ["active", "resolved"] },
+          "origin_chunk_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "resolve_discussion_points": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "IDs of discussion points to flip to status=resolved. Use when the room has explicitly closed a thread."
+    },
+    "add_ideas": {
+      "type": "array",
+      "description": "Ideas the room has explicitly decided to commit to. Add only when the room agrees ('let's go with X', 'so our three are A, B, C', explicit endorsement of a proposal as final). Never add a brainstorm proposal — that belongs in discussion_points until the room decides. Hard cap of 3 across the session — applyPatch enforces; over-adds are dropped with a warning.",
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "basis", "origin_chunk_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "statement": { "type": "string" },
+          "basis": { "type": "string" },
+          "origin_chunk_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "update_ideas": {
+      "type": "array",
+      "description": "Partial updates referencing existing idea IDs. Use when the room refines an idea's framing or basis mid-session. Carry only changed fields. Append the new chunk id to origin_chunk_ids; never replace the existing list.",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "statement": { "type": "string" },
+          "basis": { "type": "string" },
+          "origin_chunk_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "add_open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "question", "status", "origin_chunk_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "question": { "type": "string" },
+          "status": { "type": "string", "enum": ["open", "resolved"] },
+          "origin_chunk_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "resolve_open_questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "IDs of open questions to mark as resolved"
+    },
+    "add_action_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "owner": {
+            "type": "null",
+            "description": "Always null. The pipeline has no speaker diarization; ownership cannot be reliably attributed to an individual. The action item captures the commitment, not the committer."
+          },
+          "description": { "type": "string" },
+          "due": { "type": ["string", "null"] },
+          "status": { "type": "string", "enum": ["proposed", "accepted", "in_progress", "done"] }
+        }
+      }
+    },
+    "update_action_items": {
+      "type": "array",
+      "description": "Partial updates referencing existing action item IDs",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "owner": {
+            "type": "null",
+            "description": "Always null. The pipeline has no speaker diarization; ownership cannot be reliably attributed to an individual."
+          },
+          "description": { "type": "string" },
+          "due": { "type": ["string", "null"] },
+          "status": { "type": "string", "enum": ["proposed", "accepted", "in_progress", "done"] }
+        }
+      }
+    },
+    "end_session": {
+      "type": "object",
+      "required": ["ended_at"],
+      "additionalProperties": false,
+      "properties": {
+        "ended_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

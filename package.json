@@ -1,0 +1,29 @@
+{
+  "name": "quorum",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:backend dev:frontend",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:open": "bash -c 'for i in {1..40}; do curl -sf http://localhost:5173 >/dev/null 2>&1 && break; sleep 1; done; open http://localhost:5173'",
+    "build": "npm run build --workspace frontend",
+    "start": "npm run start --workspace backend",
+    "demo": "npm run demo --workspace backend --",
+    "feed": "npm run feed --workspace backend --",
+    "synthesize": "npm run synthesize --workspace backend --",
+    "closing-brief": "npm run closing-brief --workspace backend --",
+    "cross-synthesize": "npm run cross-synthesize --workspace backend --",
+    "check": "npm run check --workspace backend",
+    "test": "npm run test --workspace backend"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

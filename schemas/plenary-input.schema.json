@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "plenary-input.schema.json",
+  "title": "PlenaryInput",
+  "description": "What the deterministic categoriser (backend/src/categoriser.ts) produces from the two rooms' combined_3.json files. Buckets each item into agreed (both rooms landed it), room_a_only (only Room A landed it), or room_b_only (only Room B landed it). Mira reads this artefact and branches her presentation on which buckets are populated. Pairing primitive: kind + Jaccard similarity of stemmed-keyword sets >= 0.5.",
+  "type": "object",
+  "required": [
+    "session_a_id",
+    "session_b_id",
+    "breakout_id",
+    "agreed",
+    "room_a_only",
+    "room_b_only",
+    "any_room_auto_synth",
+    "auto_synth_rooms",
+    "generated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "session_a_id": { "type": "string" },
+    "session_b_id": { "type": "string" },
+    "breakout_id": { "type": "string" },
+    "agreed": {
+      "type": "array",
+      "description": "Items both rooms landed on. Canonical description plus each room's own framing carried through verbatim.",
+      "items": {
+        "type": "object",
+        "required": ["kind", "description", "room_a_description", "room_b_description"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["idea"],
+            "description": "Always 'idea' — plenary_input is built from combined_3 items, which are sourced exclusively from each room's decided ideas."
+          },
+          "description": {
+            "type": "string",
+            "description": "Canonical wording — whichever room's framing is closer to the breakout's verbatim language. Mira speaks this; Q&A may surface either room's specific framing via room_a_description / room_b_description."
+          },
+          "room_a_description": { "type": "string" },
+          "room_b_description": { "type": "string" }
+        }
+      }
+    },
+    "room_a_only": {
+      "type": "array",
+      "description": "Items only Room A landed on (the categoriser found no Room B match at threshold). Mira presents these as Room A's distinct contribution.",
+      "items": {
+        "type": "object",
+        "required": ["kind", "description", "ref_id_or_label"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["idea"],
+            "description": "Always 'idea' — plenary_input is built from combined_3 items, which are sourced exclusively from each room's decided ideas."
+          },
+          "description": { "type": "string" },
+          "ref_id_or_label": { "type": "string" }
+        }
+      }
+    },
+    "room_b_only": {
+      "type": "array",
+      "description": "Items only Room B landed on. Symmetric to room_a_only.",
+      "items": {
+        "type": "object",
+        "required": ["kind", "description", "ref_id_or_label"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["idea"],
+            "description": "Always 'idea' — plenary_input is built from combined_3 items, which are sourced exclusively from each room's decided ideas."
+          },
+          "description": { "type": "string" },
+          "ref_id_or_label": { "type": "string" }
+        }
+      }
+    },
+    "any_room_auto_synth": {
+      "type": "boolean",
+      "description": "True if either input combined_3.json had endorsement_source = auto_synth. Mira's prompt uses this to construct the caveat at the start of plenary."
+    },
+    "auto_synth_rooms": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["A", "B"] },
+      "description": "Which rooms specifically auto-synthesised (subset of [\"A\", \"B\"]). Mira names them in the caveat."
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

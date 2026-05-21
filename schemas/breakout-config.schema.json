@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "breakout-config.schema.json",
+  "title": "BreakoutConfig",
+  "description": "Calibration only — what is honestly knowable in advance about the breakout. Carries the framing put on the table (objective, outcome) and the discussion questions as guidelines, never as a strict structure the room must follow. Carries no pre-named positions, anti-patterns, or pressure-tests.",
+  "type": "object",
+  "required": [
+    "id",
+    "topic",
+    "objective",
+    "outcome",
+    "discussion_questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "topic": { "type": "string" },
+    "objective": {
+      "type": "string",
+      "description": "What the room is being asked to discuss. Calibration only — the framing put on the table. Never a prediction of where the room will land."
+    },
+    "outcome": {
+      "type": "string",
+      "description": "The deliverable the room is expected to produce by the end of the session. Used by the closing agent and final synthesis to shape wrap-up. Never used to manufacture content the room did not produce."
+    },
+    "discussion_questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "Questions the room has been asked. Guidelines, not a state machine — the room may riff across them in any order, skip one entirely, or oscillate. Used by the context processor to judge on-topic-ness, never as a checklist of expected positions."
+    }
+  }
+}

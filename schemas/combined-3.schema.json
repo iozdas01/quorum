@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "combined-3.schema.json",
+  "title": "Combined3",
+  "description": "What each per-room agent (Soren or Astrid) commits via the finalize_combined_3 tool. Captures the room's negotiated 3 ideas drawn from the union of both breakouts' decided ideas (3+3 = 6 max). Items reference both rooms via source_room. Endorsement_source distinguishes room_exchange (real conversation) from auto_synth (skip-flow fallback). Only Mira reads endorsement_source — Soren and Astrid don't need to know how the partner room's combined_3 was produced.",
+  "type": "object",
+  "required": ["session_id", "breakout_id", "room", "endorsement_source", "items", "generated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "session_id": { "type": "string" },
+    "breakout_id": { "type": "string" },
+    "room": {
+      "type": "string",
+      "enum": ["A", "B"]
+    },
+    "endorsement_source": {
+      "type": "string",
+      "enum": ["room_exchange", "auto_synth"],
+      "description": "room_exchange = produced by an actual exchange with the room (Soren/Astrid talked to the room and the room negotiated 6 -> 3). auto_synth = skip-flow fallback; the agent never spoke to the room. Only Mira reads this flag — to caveat in plenary."
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["kind", "source_room", "description", "ref_id_or_label"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["idea"],
+            "description": "Always 'idea' — combined_3 items are sourced exclusively from each room's decided ideas. The kind field is preserved for forward-compat and to keep symmetry with plenary_input."
+          },
+          "source_room": {
+            "type": "string",
+            "enum": ["A", "B", "both"],
+            "description": "Which breakout this item came from. 'both' when the rooms produced effectively the same item — the negotiating room ratified it as one item."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 280,
+            "description": "Verbatim snapshot (~140 chars typical). Self-contained so the plenary categoriser and Mira don't need to cross-reference the underlying final_output.json."
+          },
+          "ref_id_or_label": {
+            "type": "string",
+            "description": "Stable ID where the underlying entry has one (most state-layer entries do); otherwise the entry's verbatim label."
+          },
+          "refined_label": {
+            "type": "string",
+            "description": "Present when the room edited the framing during the exchange (e.g. tightened the wording, narrowed the scope). Empty/absent = no refinement."
+          }
+        }
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

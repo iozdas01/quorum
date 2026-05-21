@@ -1,0 +1,18 @@
+{
+  "scenarios": [
+    {
+      "id": "ai-copilot-room-1",
+      "breakout_id": "ai-copilot-rollout",
+      "label": "Room 1 — AI Co-Pilot Rollout (Sales prep wedge)",
+      "role": "primary",
+      "transcript_path": "ai-copilot-rollout-room-1.demo.json"
+    },
+    {
+      "id": "ai-copilot-room-2",
+      "breakout_id": "ai-copilot-rollout",
+      "label": "Room 2 — AI Co-Pilot Rollout (CS ticket triage wedge)",
+      "role": "cross-pair",
+      "transcript_path": "ai-copilot-rollout-room-2.demo.json"
+    }
+  ]
+}
